@@ -116,7 +116,6 @@ export const skillGroups: SkillGroup[] = [
       { name: 'REST APIs', ui: 'api' },
       { name: 'WebSockets', ui: 'realtime' },
       { name: 'BullMQ', ui: 'queue' },
-      { name: 'Celery', brand: 'celery' },
       { name: 'Razorpay', brand: 'razorpay' },
     ],
   },
@@ -136,10 +135,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Databases',
     skills: [
       { name: 'MongoDB', brand: 'mongodb' },
-      { name: 'PostgreSQL', brand: 'postgresql' },
       { name: 'Redis', brand: 'redis' },
-      { name: 'Pinecone', ui: 'database' },
-      { name: 'Qdrant', brand: 'qdrant' },
     ],
   },
   {
@@ -159,8 +155,53 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
-// Projects from github.com/aswinambalathara, newest first. Tethr is the current project.
+// The work project first, then projects from github.com/aswinambalathara, newest first.
+// Tethr is the current personal project.
 export const projects: Project[] = [
+  {
+    slug: 'chordian-ai',
+    title: 'Chordian AI',
+    summary:
+      'An AI business intelligence and data enrichment SaaS platform for discovering companies and contacts through natural-language queries.',
+    context: 'work',
+    status: 'completed',
+    role: 'Associate Software Engineer at Wiiz Business Solutions: full-stack and AI features',
+    timeline: 'Apr 2025 – Dec 2026',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'React',
+      'Python',
+      'FastAPI',
+      'LangChain',
+      'LangGraph',
+      'Node.js',
+      'Redis',
+      'BullMQ',
+      'n8n',
+    ],
+    overview:
+      'Chordian AI is a SaaS platform where users describe the companies and contacts they are looking for in plain language, and AI search and research agents find them and enrich their company and people data. I worked across the whole stack: the Next.js dashboards, the REST APIs and background jobs, and the Python agent workflows.',
+    problem:
+      'Building a list of target companies and the right people to contact usually means manual searches, scattered data sources and spreadsheets. Even then, the data is often incomplete or out of date. The platform replaces that with natural-language search, automated research and company and people data enrichment in one place.',
+    features: [
+      'Full-stack features for company discovery, contact management and AI search',
+      'Company and people data enrichment',
+      'Responsive dashboards, reusable components, tables and forms in React, Next.js and TypeScript',
+      'REST APIs, Redis and BullMQ background processing, and real-time streaming over Server-Sent Events',
+      'A Custom Agent Builder where users create their own agents, add tools and connections, then ask them questions and run tasks',
+      'Multi-agent research workflows with Python, FastAPI, LangChain and LangGraph',
+      'An email contact extraction workflow, built independently: filtered, batched extraction that fills the contacts table as it runs',
+      'Email synchronisation, CSV processing and third-party data integrations',
+      'Contributions to RAG pipelines: document ingestion, vector retrieval, hybrid search and n8n automation',
+      'Product tours, onboarding and navigation',
+    ],
+    challenges:
+      "Extracting contacts from a user's mailbox: going through every email would take far too long before any data appeared. I added filtering layers that skip noise such as no-reply senders, and used the mail provider's own API filters, such as Microsoft's Focused Inbox, to leave out promotional mail. Together these removed 60–70% of emails before extraction. The remaining emails are processed in batches instead of all at once, so the first contacts appeared in about 30 seconds and the table kept updating in real time as each batch finished. In testing it extracted around 50–100 contacts.",
+    outcome:
+      "Assignment completed in December 2026. I delivered features end to end from client requirements, worked across the platform's AI workflows, built the email extraction workflow, and supported production deployments and troubleshooting.",
+    confidential: true,
+  },
   {
     slug: 'tethr',
     title: 'Tethr',
